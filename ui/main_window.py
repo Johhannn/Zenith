@@ -1,5 +1,5 @@
 """
-LuminaPlayer Main Window — Full SRS Section 6 UI.
+ZenithPlayer Main Window — Full SRS Section 6 UI.
 Implements: Title Bar, Menu Bar, Video Area, Control Bar, Playlist Sidebar, OSD, Keyboard Shortcuts.
 """
 import os
@@ -47,7 +47,7 @@ class MainWindow(QMainWindow):
 
     def __init__(self, media_path=None):
         super().__init__()
-        self.setWindowTitle("LuminaPlayer")
+        self.setWindowTitle("ZenithPlayer")
         self.setMinimumSize(640, 480)  # SRS Section 6.9
         self.resize(1200, 800)
 
@@ -307,7 +307,7 @@ class MainWindow(QMainWindow):
             self.decoder.stop()
             self.decoder = None
 
-        self.setWindowTitle(f"LuminaPlayer — {os.path.basename(path)}")
+        self.setWindowTitle(f"ZenithPlayer — {os.path.basename(path)}")
         self.decoder = VideoDecoder(path)
         self.decoder.frame_ready.connect(self.renderer.on_frame_ready)
         self.decoder.progress.connect(self._on_progress)
@@ -356,7 +356,7 @@ class MainWindow(QMainWindow):
             self.decoder.stop()
             self.decoder = None
             self.btn_play.setText("▶")
-            self.setWindowTitle("LuminaPlayer")
+            self.setWindowTitle("ZenithPlayer")
             self.osd.show_message("Stopped")
 
     def _on_seek_start(self):
@@ -534,7 +534,7 @@ class MainWindow(QMainWindow):
         self.osd.show_message("Media Info: Phase 5")
 
     def _show_about(self):
-        self.osd.show_message("LuminaPlayer v0.1 — Phase 1")
+        self.osd.show_message("ZenithPlayer v0.1 — Phase 1")
 
     def _hide_chrome(self):
         if self.isFullScreen():

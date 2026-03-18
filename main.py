@@ -1,5 +1,5 @@
 """
-LuminaPlayer — Entry point.
+ZenithPlayer — Entry point.
 SRS Section 3.1: Three-layer architecture (UI → Controller → Engine).
 SRS FR-002: Accepts CLI argument for file path.
 """
@@ -17,8 +17,8 @@ def main():
     )
 
     app = QApplication(sys.argv)
-    app.setApplicationName("LuminaPlayer")
-    app.setOrganizationName("LuminaPlayer")
+    app.setApplicationName("ZenithPlayer")
+    app.setOrganizationName("ZenithPlayer")
 
     # Load default theme (SRS Section 6.10, 6.11)
     theme_path = os.path.join(os.path.dirname(__file__), "themes", "default.qss")

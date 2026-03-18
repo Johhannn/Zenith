@@ -1,6 +1,6 @@
-# LuminaPlayer MVP (Native)
+# ZenithPlayer MVP (Native)
 
-This workspace contains a high-performance LuminaPlayer implementation built using the native architecture specified in the SRS.
+This workspace contains a high-performance ZenithPlayer implementation built using the native architecture specified in the SRS.
 
 ## Technical Stack
 - **UI Framework**: PyQt6

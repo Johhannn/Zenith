@@ -1,9 +1,9 @@
 # Software Requirements Specification (SRS)
-## LuminaPlayer — Python-C++ Hybrid Desktop Media Player
+## ZenithPlayer — Python-C++ Hybrid Desktop Media Player
 
 | Field | Details |
 |---|---|
-| **Project Name** | LuminaPlayer |
+| **Project Name** | ZenithPlayer |
 | **Document Version** | 2.0 |
 | **Status** | Requirements Confirmed |
 | **Prepared By** | Product Manager (AI-Assisted) |
@@ -44,11 +44,11 @@
 
 ### 1.1 Purpose
 
-This document defines the complete software requirements for **LuminaPlayer**, a high-performance desktop media player. It is the authoritative reference for all architecture decisions, feature scope, UI design, deployment strategy, and development milestones. All decisions in this document have been confirmed through a structured product discovery process.
+This document defines the complete software requirements for **ZenithPlayer**, a high-performance desktop media player. It is the authoritative reference for all architecture decisions, feature scope, UI design, deployment strategy, and development milestones. All decisions in this document have been confirmed through a structured product discovery process.
 
 ### 1.2 Project Vision
 
-LuminaPlayer aims to combine:
+ZenithPlayer aims to combine:
 - The **codec universality and engine robustness** of VLC Media Player
 - The **visual richness and feature-dense UI** of KMPlayer / PotPlayer
 - **8K Ultra-HD playback** on consumer hardware using GPU hardware acceleration
@@ -71,7 +71,7 @@ This SRS covers the **desktop application** for Windows, macOS, and Linux. Mobil
 
 ### 2.1 Product Perspective
 
-LuminaPlayer is a fully standalone, portable desktop application. It does not depend on any external service, subscription, internet connection, or cloud backend. All video decoding, rendering, subtitle processing, and audio output occur entirely on the user's local machine.
+ZenithPlayer is a fully standalone, portable desktop application. It does not depend on any external service, subscription, internet connection, or cloud backend. All video decoding, rendering, subtitle processing, and audio output occur entirely on the user's local machine.
 
 ### 2.2 Product Functions Summary
 
@@ -117,7 +117,7 @@ LuminaPlayer is a fully standalone, portable desktop application. It does not de
 
 ### 3.1 Architecture Overview
 
-LuminaPlayer uses a three-layer decoupled architecture ensuring the UI thread is never blocked by video decoding operations.
+ZenithPlayer uses a three-layer decoupled architecture ensuring the UI thread is never blocked by video decoding operations.
 
 ```
 +----------------------------------------------------------+
@@ -184,7 +184,7 @@ All cross-thread communication uses Qt's signal/slot mechanism or lock-free queu
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-001 | Open video files via File Dialog or Drag-and-Drop onto the window | Must Have |
-| FR-002 | Open video files via CLI argument: luminaplayer.exe movie.mkv | Must Have |
+| FR-002 | Open video files via CLI argument: zenithplayer.exe movie.mkv | Must Have |
 | FR-003 | Support containers: MP4, MKV, AVI, MOV, FLV, WMV, WebM, TS, M2TS | Must Have |
 | FR-004 | Support codecs: H.264, HEVC (H.265), AV1, VP9, ProRes, MPEG-2 | Must Have |
 | FR-005 | Play / Pause / Stop controls | Must Have |
@@ -326,7 +326,7 @@ All cross-thread communication uses Qt's signal/slot mechanism or lock-free queu
 ### 6.2 Title Bar
 
 - Displays the file name of the currently playing file (e.g., movie.mkv)
-- When no file is loaded: displays LuminaPlayer
+- When no file is loaded: displays ZenithPlayer
 - Standard OS window controls: Minimize, Maximize, Close
 
 ### 6.3 Menu Bar
@@ -521,8 +521,8 @@ When a setting is changed via keyboard shortcut, a translucent text overlay brie
 - Open themes folder button (opens OS file explorer)
 
 #### File Associations Tab
-- Register LuminaPlayer as default player for: MP4, MKV, AVI, MOV, FLV, WMV, WebM, TS, M2TS
-- Add / Remove "Open with LuminaPlayer" from OS right-click context menu
+- Register ZenithPlayer as default player for: MP4, MKV, AVI, MOV, FLV, WMV, WebM, TS, M2TS
+- Add / Remove "Open with ZenithPlayer" from OS right-click context menu
 - Per-format toggle checkboxes
 - Note: requires elevated permissions on Windows
 
@@ -722,13 +722,13 @@ If the GPU decoder signals it is overloaded (frame queue falling behind), the en
 
 ### 12.1 System Tray
 
-When running, a LuminaPlayer icon appears in the system tray.
+When running, a ZenithPlayer icon appears in the system tray.
 
 - Left-click: Show / Hide the player window
 - Right-click opens the tray context menu:
 
 ```
-Show / Hide LuminaPlayer
+Show / Hide ZenithPlayer
 --------------------------
 Play / Pause
 Stop
@@ -742,7 +742,7 @@ Exit
 ### 12.2 Startup Behavior
 
 - No file argument: app starts minimized to system tray, no window shown
-- With file argument (e.g., luminaplayer.exe movie.mkv): window opens immediately and begins playback
+- With file argument (e.g., zenithplayer.exe movie.mkv): window opens immediately and begins playback
 
 ### 12.3 Close Button Behavior
 
@@ -753,8 +753,8 @@ Clicking the window X button exits the application completely. The process termi
 | Feature | Platform | Notes |
 |---|---|---|
 | Register as default player for MP4, MKV, AVI, MOV, FLV, WMV, WebM, TS, M2TS | Windows / macOS / Linux | Configurable from Settings -> File Associations |
-| "Open with LuminaPlayer" in OS right-click context menu | Windows / Linux | Added on first run or from Settings |
-| Accept file path as CLI argument | All | luminaplayer [filepath] |
+| "Open with ZenithPlayer" in OS right-click context menu | Windows / Linux | Added on first run or from Settings |
+| Accept file path as CLI argument | All | zenithplayer [filepath] |
 | Windows taskbar thumbnail controls (Play/Pause, Prev, Next) | Windows 10/11 | Via Windows Shell API thumbnail toolbar |
 
 ---
@@ -766,12 +766,12 @@ Clicking the window X button exits the application completely. The process termi
 All configuration and data files are stored inside the application folder — making the app fully portable and USB-drive compatible. No files are written to system directories.
 
 ```
-/LuminaPlayer/
-|-- luminaplayer.exe
+/ZenithPlayer/
+|-- zenithplayer.exe
 |-- /data/
 |   |-- settings.json        <- All user preferences
 |   |-- history.db           <- SQLite: playback history and resume positions
-|   |-- luminaplayer.log     <- Error and event log
+|   |-- zenithplayer.log     <- Error and event log
 |-- /themes/
 |   |-- default.qss
 |   |-- (user .qss files)
@@ -874,7 +874,7 @@ If the selected audio output device is disconnected during playback:
 
 ### 14.6 Error Logging
 
-- All errors logged to /data/luminaplayer.log with timestamps
+- All errors logged to /data/zenithplayer.log with timestamps
 - Log capped at 5 MB and rotated automatically
 - Accessible from Help -> Open Log File
 
@@ -971,7 +971,7 @@ GitHub Releases is the sole distribution channel. GitHub Actions builds binaries
 
 ### 17.4 Auto-Update Mechanism (v1.1)
 
-At startup, the app queries the GitHub Releases API. If a newer version is found, a non-intrusive banner appears: `LuminaPlayer v1.1.0 is available. Download`. No automatic installation — user clicks to download the new binary manually.
+At startup, the app queries the GitHub Releases API. If a newer version is found, a non-intrusive banner appears: `ZenithPlayer v1.1.0 is available. Download`. No automatic installation — user clicks to download the new binary manually.
 
 ### 17.5 Total Cost of Deployment
 
@@ -990,7 +990,7 @@ At startup, the app queries the GitHub Releases API. If a newer version is found
 
 ### 18.1 Project License
 
-LuminaPlayer's own source code is released under the **MIT License**. Anyone may use, copy, modify, merge, publish, distribute, sublicense, or sell copies of the software without restriction.
+ZenithPlayer's own source code is released under the **MIT License**. Anyone may use, copy, modify, merge, publish, distribute, sublicense, or sell copies of the software without restriction.
 
 ### 18.2 Bundled Library Licenses
 
@@ -1002,14 +1002,14 @@ LuminaPlayer's own source code is released under the **MIT License**. Anyone may
 | PyQt6 | GPL / Commercial | Compatible with open-source distribution under GPL. Commercial license required if ever selling the app. |
 | ModernGL | MIT | Include MIT.txt |
 
-LGPL is fully compatible with LuminaPlayer's MIT license provided the LGPL libraries remain as separate replaceable shared files (not statically linked).
+LGPL is fully compatible with ZenithPlayer's MIT license provided the LGPL libraries remain as separate replaceable shared files (not statically linked).
 
 ### 18.3 License Files Distribution
 
 A /licenses/ folder must be included in every distribution package:
 ```
 /licenses/
-|-- LuminaPlayer-MIT.txt
+|-- ZenithPlayer-MIT.txt
 |-- FFmpeg-LGPL.txt
 |-- libass-LGPL.txt
 |-- SDL2-zlib.txt
@@ -1096,10 +1096,10 @@ Deliverables:
 - history.db SQLite for resume positions and history
 - System tray icon with right-click menu
 - File association registration (Windows)
-- "Open with LuminaPlayer" OS context menu integration
+- "Open with ZenithPlayer" OS context menu integration
 - Windows taskbar thumbnail controls
 - CLI file argument handling
-- Error logging to luminaplayer.log
+- Error logging to zenithplayer.log
 
 ### Milestone 8 — Media Info, Error Handling & QA
 Goal: Polish, Media Info panel, all error dialogs, and full test suite.
@@ -1203,5 +1203,5 @@ Query GitHub Releases API at startup and display a non-intrusive update banner i
 
 ---
 
-*End of Document — LuminaPlayer SRS v2.0*
+*End of Document — ZenithPlayer SRS v2.0*
 *All decisions confirmed through structured product discovery — Rounds 1 through 4*

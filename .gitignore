@@ -176,7 +176,7 @@ marimo/_lsp/
 __marimo__/
 
 # ==============================================================================
-# LuminaPlayer Project Specific Configurations
+# ZenithPlayer Project Specific Configurations
 # ==============================================================================
 
 # Temporary / Build
@@ -184,12 +184,12 @@ ffmpeg-temp/
 ffmpeg-shared.zip
 screenshot_*.png
 test_video.mp4
-luminaplayer.log
+zenithplayer.log
 
 # Application Data state
 data/history.db
 data/settings.json
-data/luminaplayer.log
+data/zenithplayer.log
 
 # Note: The 'libs/' directory is intentionally NOT ignored because the SRS explicitly 
 # requires FFmpeg, libass, and SDL2 shared libraries to be bundled with the application.
