@@ -1,0 +1,185 @@
+/* LuminaPlayer Default Dark Theme — SRS Section 6.10 */
+/* KMPlayer-style dark UI with blue accent */
+
+/* ---- Global ---- */
+QMainWindow, QWidget {
+    background-color: #1A1A1A;
+    color: #FFFFFF;
+    font-family: "Segoe UI", "SF Pro", "Ubuntu", sans-serif;
+    font-size: 13px;
+}
+
+/* ---- Title Bar ---- */
+#titleBar {
+    background-color: #242424;
+    border-bottom: 1px solid #333333;
+    min-height: 40px;
+}
+
+#titleBar QLabel {
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+/* ---- Menu Bar (SRS 6.3) ---- */
+QMenuBar {
+    background-color: #242424;
+    color: #FFFFFF;
+    border-bottom: 1px solid #333333;
+}
+
+QMenuBar::item:selected {
+    background-color: #1E90FF;
+}
+
+QMenu {
+    background-color: #2A2A2A;
+    color: #FFFFFF;
+    border: 1px solid #444444;
+}
+
+QMenu::item:selected {
+    background-color: #1E90FF;
+}
+
+/* ---- Control Bar (SRS 6.6) ---- */
+#controlBar {
+    background-color: rgba(42, 42, 42, 0.93);
+    border-top: 1px solid #333333;
+}
+
+/* ---- Buttons ---- */
+QPushButton {
+    background-color: #333333;
+    color: #FFFFFF;
+    border: 1px solid #444444;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: #444444;
+    border-color: #1E90FF;
+}
+
+QPushButton:pressed {
+    background-color: #1E90FF;
+}
+
+QPushButton#playPauseButton {
+    background-color: #1E90FF;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    min-width: 70px;
+}
+
+QPushButton#playPauseButton:hover {
+    background-color: #3DA0FF;
+}
+
+/* ---- Seek Bar / Sliders (SRS 6.6) ---- */
+QSlider::groove:horizontal {
+    height: 6px;
+    background: #333333;
+    border-radius: 3px;
+}
+
+QSlider::handle:horizontal {
+    background: #1E90FF;
+    border: 1px solid #5CB3FF;
+    width: 14px;
+    height: 14px;
+    margin: -5px 0;
+    border-radius: 7px;
+}
+
+QSlider::sub-page:horizontal {
+    background: #1E90FF;
+    border-radius: 3px;
+}
+
+/* ---- Playlist Sidebar (SRS 6.8) ---- */
+#playlistPanel {
+    background-color: #242424;
+    border-left: 1px solid #333333;
+}
+
+QListWidget {
+    background-color: transparent;
+    border: none;
+    color: #FFFFFF;
+    outline: none;
+}
+
+QListWidget::item {
+    padding: 8px 10px;
+    border-bottom: 1px solid #2A2A2A;
+}
+
+QListWidget::item:selected {
+    background-color: rgba(30, 144, 255, 0.3);
+    color: #FFFFFF;
+}
+
+QListWidget::item:hover {
+    background-color: #333333;
+}
+
+/* ---- Labels ---- */
+QLabel {
+    color: #FFFFFF;
+}
+
+QLabel#secondaryLabel {
+    color: #AAAAAA;
+}
+
+/* ---- Combo Box (speed selector etc.) ---- */
+QComboBox {
+    background-color: #333333;
+    color: #FFFFFF;
+    border: 1px solid #444444;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+QComboBox::drop-down {
+    border: none;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #2A2A2A;
+    color: #FFFFFF;
+    selection-background-color: #1E90FF;
+}
+
+/* ---- Scroll Bars ---- */
+QScrollBar:vertical {
+    width: 8px;
+    background: transparent;
+}
+
+QScrollBar::handle:vertical {
+    background: #555555;
+    border-radius: 4px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #1E90FF;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+/* ---- Tooltips (SRS NFR-020) ---- */
+QToolTip {
+    background-color: #2A2A2A;
+    color: #FFFFFF;
+    border: 1px solid #1E90FF;
+    padding: 4px;
+}
