@@ -30,13 +30,7 @@ jobs:
         run: |
           # Nuitka compiles the Python code and PyQt6 into C++ machine code
           # It strips out the console and bundles themes and libs
-          python -m nuitka --standalone ^
-            --plugin-enable=pyqt6 ^
-            --windows-console-mode=disable ^
-            --include-data-dir=themes=themes ^
-            --include-data-dir=libs=libs ^
-            --output-dir=build ^
-            main.py
+          python -m nuitka --standalone --plugin-enable=pyqt6 --windows-console-mode=disable --include-data-dir=themes=themes --include-data-dir=libs=libs --output-dir=build main.py
             
           # Rename the output executable to ZenithPlayer.exe
           Rename-Item -Path build\main.dist\main.exe -NewName ZenithPlayer.exe
