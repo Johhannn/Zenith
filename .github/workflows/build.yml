@@ -1,0 +1,60 @@
+name: Build ZenithPlayer
+
+on:
+  push:
+    branches: [ "main" ]
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build Standalone Executable with Nuitka
+        run: |
+          # Nuitka compiles the Python code and PyQt6 into C++ machine code
+          # It strips out the console and bundles themes and libs
+          python -m nuitka --standalone ^
+            --plugin-enable=pyqt6 ^
+            --windows-console-mode=disable ^
+            --include-data-dir=themes=themes ^
+            --include-data-dir=libs=libs ^
+            --output-dir=build ^
+            main.py
+            
+          # Rename the output executable to ZenithPlayer.exe
+          Rename-Item -Path build\main.dist\main.exe -NewName ZenithPlayer.exe
+
+      - name: Package Release
+        run: |
+          # Create a ZIP file of the standalone distribution
+          Compress-Archive -Path build\main.dist\* -DestinationPath ZenithPlayer-Windows.zip
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZenithPlayer-Windows
+          path: ZenithPlayer-Windows.zip
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: ZenithPlayer-Windows.zip
+          generate_release_notes: true

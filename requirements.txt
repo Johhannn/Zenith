@@ -1,0 +1,7 @@
+PyQt6>=6.6.0
+PyQt6-Qt6>=6.6.0
+PyQt6-sip>=13.6.0
+moderngl>=5.10.0
+numpy>=1.26.0
+av>=11.0.0
+nuitka>=2.1.0
